@@ -113,4 +113,4 @@ Review generated output before sharing it, particularly if you later add private
 
 ## License
 
-See the repository's existing license notice and source files for applicable reuse terms.
+No license file is currently present in the repository. Add an explicit license before inviting reuse or redistribution.
