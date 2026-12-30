@@ -19,10 +19,10 @@ resource "aws_redshift_cluster" "redshift" {
   cluster_identifier = "redshift-cluster-pipeline"
   skip_final_snapshot = true # must be set so we can destroy redshift with terraform destroy
   master_username    = "awsuser"
-  master_password    = var.db_password
+  master_password = var.db_password
   node_type          = "dc2.large"
   cluster_type       = "single-node"
-  publicly_accessible = "true"
+  publicly_accessible = false
   iam_roles = [aws_iam_role.redshift_role.arn]
   vpc_security_group_ids = [aws_security_group.sg_redshift.id]
 
@@ -30,18 +30,25 @@ resource "aws_redshift_cluster" "redshift" {
 
 # Confuge security group for Redshift allowing all inbound/outbound traffic
  resource "aws_security_group" "sg_redshift" {
-  name        = "sg_redshift"
-  ingress {
-    from_port       = 0
-    to_port         = 0
-    protocol        = "-1"
-    cidr_blocks      = ["0.0.0.0/0"]
+  name = "sg_redshift"
+
+  # No public inbound rule by default. Add a narrowly scoped CIDR only
+  # when administrative access is explicitly required.
+  dynamic "ingress" {
+    for_each = var.redshift_ingress_cidr_blocks
+    content {
+      from_port   = 5439
+      to_port     = 5439
+      protocol    = "tcp"
+      cidr_blocks = [ingress.value]
+    }
   }
+
   egress {
-    from_port       = 0
-    to_port         = 0
-    protocol        = "-1"
-    cidr_blocks      = ["0.0.0.0/0"]
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
   }
 }
 
