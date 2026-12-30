@@ -114,3 +114,24 @@ Review generated output before sharing it, particularly if you later add private
 ## License
 
 No license file is currently present in the repository. Add an explicit license before inviting reuse or redistribution.
+
+
+## Optional AWS Terraform deployment
+
+The Terraform Redshift configuration requires a master password supplied at runtime. Do not put it in tracked `.tfvars` files. Set the sensitive input through your shell, for example:
+
+```bash
+export TF_VAR_db_password='a-new-unique-password'
+terraform -chdir=terraform init
+terraform -chdir=terraform plan
+```
+
+PowerShell:
+
+```powershell
+$env:TF_VAR_db_password = "a-new-unique-password"
+terraform -chdir=terraform init
+terraform -chdir=terraform plan
+```
+
+Redshift is private by default and has no inbound CIDR rules by default. Only add a trusted, narrow client range when access is required, using `TF_VAR_redshift_ingress_cidr_blocks` (for example, a single administrator IP with a `/32` mask). Do not use `0.0.0.0/0`. Terraform state can contain sensitive values; store it in a protected backend and restrict access.
