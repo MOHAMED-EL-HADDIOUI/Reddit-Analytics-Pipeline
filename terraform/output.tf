@@ -13,12 +13,7 @@ output "redshift_port" {
     value = aws_redshift_cluster.redshift.port
 }
 
-# Output Redshift password
-output "redshift_password" {
-    description = "Password of Redshift cluster"
-    value = var.db_password
-}
-
+# Do not expose the database password as a Terraform output.
 # Output Redshift username
 output "redshift_username" {
     description = "Username of Redshift cluster"
