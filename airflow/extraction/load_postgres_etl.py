@@ -17,11 +17,11 @@ config_file = "configuration.conf"
 parser.read(f"{script_path}/{config_file}")
 
 # PostgreSQL Configuration
-DB_NAME = parser.get("postgres_config", "db_name")
-DB_USER = parser.get("postgres_config", "db_user")
-DB_PASSWORD = parser.get("postgres_config", "db_password")
-DB_HOST = parser.get("postgres_config", "db_host")
-DB_PORT = parser.get("postgres_config", "db_port")
+DB_NAME = os.getenv("POSTGRES_DB", parser.get("postgres_config", "db_name", fallback="reddit_analytics_pipeline"))
+DB_USER = os.getenv("POSTGRES_USER", parser.get("postgres_config", "db_user", fallback=""))
+DB_PASSWORD = os.getenv("POSTGRES_PASSWORD", parser.get("postgres_config", "db_password", fallback=""))
+DB_HOST = os.getenv("POSTGRES_HOST", parser.get("postgres_config", "db_host", fallback="postgres"))
+DB_PORT = os.getenv("POSTGRES_PORT", parser.get("postgres_config", "db_port", fallback="5432"))
 
 # Data directory
 DATA_DIR = os.path.join(script_path, "..", "..", "data")
