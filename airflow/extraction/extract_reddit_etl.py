@@ -22,8 +22,8 @@ config_file = "configuration.conf"
 parser.read(f"{script_path}/{config_file}")
 
 # Configuration Variables
-SECRET = parser.get("reddit_config", "secret")
-CLIENT_ID = parser.get("reddit_config", "client_id")
+SECRET = os.getenv("REDDIT_CLIENT_SECRET", parser.get("reddit_config", "secret", fallback=""))
+CLIENT_ID = os.getenv("REDDIT_CLIENT_ID", parser.get("reddit_config", "client_id", fallback=""))
 
 # Options for extracting data from PRAW
 SUBREDDIT = "dataengineering"
